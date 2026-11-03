@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import snapshot from '../data/friend-feed.json';
+import {url} from '../lib/blog';
+type Entry={title:string;link:string;date:string|null;summary:string};
+type Source={name:string;url:string;rss:string;status:string;checkedAt:string;lastSuccess:string|null;items:Entry[]};
+const sources=snapshot.sources as Source[];
+const entries=sources.flatMap(s=>s.items.map(item=>({...item,author:s.name}))).sort((a,b)=>(Date.parse(b.date||'')||0)-(Date.parse(a.date||'')||0));
+const date=(value:string)=>new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeZone:'Asia/Shanghai'}).format(new Date(value));
+---
+<BaseLayout title="友邻动态" description="通过 RSS，看看朋友们最近写下的新文章。">
+  <header class="page-intro card neighbor-intro"><p class="eyebrow">LET WORDS FIND THEIR WAY</p><h1>友邻动态</h1><p>去朋友的文字里坐坐。通过 RSS 汇集新文章，点击标题前往作者原站阅读。</p><a class="text-link" href={url('friends/')}>认识这些朋友 ↗</a></header>
+  <section class="card feed-health" aria-label="订阅源状态"><div><strong>来自 {sources.length} 位朋友 · {entries.length} 篇近作</strong><p>约每 2 小时自动检查，部署后更新；调度可能延迟。{snapshot.checkedAt && <>最近检查：<time datetime={snapshot.checkedAt}>{new Intl.DateTimeFormat('zh-CN',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Shanghai'}).format(new Date(snapshot.checkedAt))}</time></>}</p></div><div class="source-chips">{sources.map(s=><a href={s.rss} target="_blank" rel="noopener noreferrer" title={s.lastSuccess?'最近成功：'+date(s.lastSuccess):'尚未成功获取'}><span class:list={['feed-dot',{'is-stale':s.status!=='ok'}]}></span>{s.name}<small>{s.status==='ok'?(s.items.length?'已同步':'暂无条目'):s.status==='stale'?'暂时离线 · 保留上次内容':'暂不可用'}</small></a>)}</div></section>
+  <div class="neighbor-toolbar"><label for="neighbor-author">按朋友查看 <select id="neighbor-author"><option value="">全部朋友</option>{sources.map(s=><option value={s.name}>{s.name}</option>)}</select></label><span id="neighbor-count" role="status">{entries.length} 篇文章</span></div>
+  <div class="neighbor-list">{entries.map(item=><article class="card neighbor-post" data-author={item.author}><div class="neighbor-meta"><span>{item.author}</span>{item.date?<time datetime={item.date}>{date(item.date)}</time>:<span>日期未标注</span>}</div><h2><a href={item.link} target="_blank" rel="noopener noreferrer">{item.title}<span aria-hidden="true">↗</span></a></h2>{item.summary&&<p>{item.summary}{item.summary.length>=180?'…':''}</p>}<a class="neighbor-read" href={item.link} target="_blank" rel="noopener noreferrer">到作者原站阅读 ↗</a></article>)}</div>
+  <p id="neighbor-empty" class="card neighbor-empty" hidden={entries.length>0}>暂时没有可展示的文章。可以先到友链页面拜访朋友，稍后再来看看。</p>
+  <p class="neighbor-note">文章版权属于原作者。这里只展示标题与简短摘要，不搬运全文。订阅源暂时不可用时保留上次成功结果。</p>
+</BaseLayout>
+<script>
+  const select=document.querySelector<HTMLSelectElement>('#neighbor-author')!;
+  const posts=[...document.querySelectorAll<HTMLElement>('.neighbor-post')];
+  select.addEventListener('change',()=>{let count=0;for(const post of posts){post.hidden=!!select.value&&post.dataset.author!==select.value;if(!post.hidden)count++;}document.querySelector('#neighbor-count')!.textContent=count+' 篇文章';document.querySelector<HTMLElement>('#neighbor-empty')!.hidden=count>0;});
+</script>
+<style>
+ .feed-health{padding:23px 26px;margin-bottom:20px}.feed-health strong{font-size:13px;font-weight:500}.feed-health p,.neighbor-note{font-size:10px;color:var(--muted);line-height:1.9;margin-top:9px}.source-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}.source-chips a{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:10px}.source-chips small{color:var(--muted);font-size:9px}.feed-dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}.feed-dot.is-stale{background:#b69665}.neighbor-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 2px 17px;font-size:11px;color:var(--muted)}.neighbor-toolbar select{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px;margin-left:7px;max-width:170px}.neighbor-list{display:grid;gap:16px}.neighbor-post{padding:25px 28px;min-width:0}.neighbor-meta{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--muted)}.neighbor-meta>span:first-child{color:var(--accent)}.neighbor-post h2{font-size:21px;line-height:1.6;margin:12px 0 10px;overflow-wrap:anywhere}.neighbor-post h2 a{display:flex;justify-content:space-between;gap:20px}.neighbor-post h2 span{font-size:18px;color:var(--accent);font-weight:400}.neighbor-post p{font-size:12px;line-height:1.95;color:var(--muted);overflow-wrap:anywhere}.neighbor-read{display:inline-block;font-size:10px;color:var(--accent);margin-top:17px}.neighbor-empty{padding:30px;font-size:12px;color:var(--muted);line-height:2}.neighbor-note{margin:22px 3px}.neighbor-intro .text-link{font-size:11px;margin-top:14px}
+ @media(max-width:600px){.feed-health{padding:21px}.neighbor-post{padding:22px}.neighbor-post h2{font-size:18px}.source-chips a{flex-wrap:wrap}.neighbor-toolbar{font-size:10px}.neighbor-toolbar select{max-width:133px}}
+</style>

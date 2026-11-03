@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "checkedAt": "2026-11-03T14:15:56.775Z",
+  "sources": [
+    {
+      "name": "Cyril Fan",
+      "url": "https://cyril-fan.top/",
+      "rss": "https://cyril-fan.top/rss.xml",
+      "checkedAt": "2026-11-03T14:15:56.775Z",
+      "status": "ok",
+      "lastSuccess": "2026-11-03T14:15:56.775Z",
+      "items": []
+    },
+    {
+      "name": "VYS3N",
+      "url": "https://VYS3N.github.io/",
+      "rss": "https://VYS3N.github.io/rss.xml",
+      "checkedAt": "2026-11-03T14:15:56.775Z",
+      "status": "ok",
+      "lastSuccess": "2026-11-03T14:15:56.775Z",
+      "items": [
+        {
+          "title": "旧时花",
+          "link": "https://vys3n.github.io/blog/sketch-8/",
+          "date": "2026-10-31T12:13:00.000Z",
+          "summary": ""
+        },
+        {
+          "title": "木剑",
+          "link": "https://vys3n.github.io/blog/sketch-7/",
+          "date": "2026-10-29T07:45:00.000Z",
+          "summary": ""
+        },
+        {
+          "title": "赛制约束与观察窗口：CS 职业比赛中极端负向竞技表现的基准建立与条件化复现研究",
+          "link": "https://vys3n.github.io/blog/paper-0/",
+          "date": "2026-10-28T11:57:00.000Z",
+          "summary": ""
+        },
+        {
+          "title": "花儿与少年",
+          "link": "https://vys3n.github.io/blog/sketch-6/",
+          "date": "2026-10-27T09:56:00.000Z",
+          "summary": ""
+        },
+        {
+          "title": "巴别塔",
+          "link": "https://vys3n.github.io/blog/sketch-5/",
+          "date": "2026-10-26T05:42:00.000Z",
+          "summary": ""
+        },
+        {
+          "title": "龙风筝",
+          "link": "https://vys3n.github.io/blog/sketch-4/",
+          "date": "2026-10-24T06:45:00.000Z",
+          "summary": ""
+        },
+        {
+          "title": "墨西哥",
+          "link": "https://vys3n.github.io/blog/sketch-3/",
+          "date": "2026-09-21T14:00:00.000Z",
+          "summary": ""
+        },
+        {
+          "title": "黄叶飘零",
+          "link": "https://vys3n.github.io/blog/sketch-2/",
+          "date": "2026-09-02T10:44:00.000Z",
+          "summary": ""
+        },
+        {
+          "title": "享福",
+          "link": "https://vys3n.github.io/blog/sketch-1/",
+          "date": "2026-04-23T09:42:00.000Z",
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "name": "Roy Zhao",
+      "url": "https://royzhao.cn/",
+      "rss": "https://royzhao.cn/rss.xml",
+      "checkedAt": "2026-11-03T14:15:56.775Z",
+      "status": "ok",
+      "lastSuccess": "2026-11-03T14:15:56.775Z",
+      "items": [
+        {
+          "title": "光学神经网络：基本原理、技术架构与应用进展（Test）",
+          "link": "https://royzhao.cn/blog/optical-neural-networks-review",
+          "date": "2026-10-30T00:00:00.000Z",
+          "summary": "简单梳理光学神经网络的基本原理、技术架构、发展历程、训练方法、应用与系统挑战。"
+        },
+        {
+          "title": "1550nm波长下D²NN的结构设计探究",
+          "link": "https://royzhao.cn/blog/d2nn-1550nm-stage-report",
+          "date": "2026-10-25T00:00:00.000Z",
+          "summary": "主要围绕1550nm波长下衍射神经网络的结构设计、分类性能评估和传播距离优化开展研究。"
+        },
+        {
+          "title": "秋天",
+          "link": "https://royzhao.cn/blog/autumn",
+          "date": "2025-10-31T00:00:00.000Z",
+          "summary": "autumn"
+        }
+      ]
+    }
+  ]
+}

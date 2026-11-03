@@ -1,19 +1,22 @@
-const cat=document.querySelector<HTMLElement>('[data-desk-cat]');
-if(cat){
-  const button=cat.querySelector<HTMLButtonElement>('.cat-toy')!;
-  const status=cat.querySelector<HTMLElement>('#desk-cat-status')!;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let frame=0,timer:ReturnType<typeof setTimeout>,index=0,point={x:0,y:0};
-  const phrases=['呼噜——再陪你看一会儿。','喵，今天也要照顾好自己。','摸摸收到，送你一点好心情。'];
-  function resetEyes(){cancelAnimationFrame(frame);frame=0;cat!.style.removeProperty('--eye-x');cat!.style.removeProperty('--eye-y');}
-  button.addEventListener('pointermove',event=>{
-    if(event.pointerType!=='mouse'||reduced.matches||document.documentElement.dataset.motionActive!=='true')return;
-    point={x:event.clientX,y:event.clientY};if(frame)return;
-    frame=requestAnimationFrame(()=>{frame=0;const b=button.getBoundingClientRect();cat!.style.setProperty('--eye-x',String(Math.max(-3,Math.min(3,(point.x-b.left-b.width/2)/22)))+'px');cat!.style.setProperty('--eye-y',String(Math.max(-2,Math.min(2,(point.y-b.top-b.height/2)/24)))+'px');});
-  },{passive:true});
-  button.addEventListener('pointerleave',resetEyes);
-  button.addEventListener('click',()=>{clearTimeout(timer);resetEyes();cat!.classList.add('is-petted');status.textContent=phrases[index++%phrases.length];timer=setTimeout(()=>{cat!.classList.remove('is-petted');},2100);});
-  reduced.addEventListener('change',resetEyes);
-  new MutationObserver(resetEyes).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion-active']});
-  addEventListener('pagehide',()=>{clearTimeout(timer);resetEyes();cat!.classList.remove('is-petted');});
+const companion=document.querySelector<HTMLElement>('[data-shin-companion]');
+if(companion){
+ const portrait=companion.querySelector<HTMLButtonElement>('.shin-portrait')!;
+ const status=companion.querySelector<HTMLElement>('#shin-status')!;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const canMove=()=>!reduced.matches&&document.documentElement.dataset.motionActive==='true';
+ const lines=['你回来啦！今天的难题，我们慢慢想。','认真写代码，也要认真吃饭哦！','休息一下，灵感说不定就来敲门啦。','今天也向喜欢的事情靠近一点点吧。','嘿嘿，键盘借我，我要写一个快乐程序！','记得伸伸懒腰，再去探索新世界。'];
+ let index=0,animation:Animation|null=null,frame=0;
+ function reset(){cancelAnimationFrame(frame);frame=0;portrait.style.removeProperty('--shin-lean');animation?.cancel();animation=null;}
+ function act(action:string){
+   reset();status.textContent=action==='bounce'?'准备——跳！把疲惫先抖掉一点。':action==='wiggle'?'左晃晃，右晃晃，脑袋也放个小假。':lines[index++%lines.length];
+   if(!canMove()||!portrait.animate)return;
+   const frames=action==='bounce'?[{transform:'translateY(0) scale(1)'},{transform:'translateY(-12px) scale(1.02)',offset:.35},{transform:'translateY(0) scale(.99)',offset:.7},{transform:'translateY(0) scale(1)'}]:[{transform:'rotate(0deg)'},{transform:'rotate(-4deg)',offset:.25},{transform:'rotate(4deg)',offset:.65},{transform:'rotate(0deg)'}];
+   animation=portrait.animate(frames,{duration:action==='bounce'?650:750,easing:'ease-in-out'});
+ }
+ portrait.addEventListener('click',()=>act('talk'));
+ companion.querySelectorAll<HTMLButtonElement>('[data-shin-action]').forEach(button=>button.addEventListener('click',()=>act(button.dataset.shinAction!)));
+ portrait.addEventListener('pointermove',event=>{if(event.pointerType!=='mouse'||!canMove()||frame)return;const x=event.clientX;frame=requestAnimationFrame(()=>{frame=0;const b=portrait.getBoundingClientRect();portrait.style.setProperty('--shin-lean',Math.max(-2,Math.min(2,(x-b.left-b.width/2)/45))+'deg');});},{passive:true});
+ portrait.addEventListener('pointerleave',reset);reduced.addEventListener('change',reset);
+ new MutationObserver(reset).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion-active']});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();});addEventListener('pagehide',reset);
 }

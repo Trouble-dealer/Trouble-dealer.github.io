@@ -7,7 +7,7 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "test": "node --test scripts/search.test.mjs scripts/community.test.mjs scripts/upgrade.test.mjs scripts/quiet.test.mjs scripts/publisher.test.mjs scripts/arrival.test.mjs scripts/markdown-math.test.mjs",
+    "test": "node --test scripts/search.test.mjs scripts/community.test.mjs scripts/upgrade.test.mjs scripts/quiet.test.mjs scripts/publisher.test.mjs scripts/arrival.test.mjs scripts/markdown-math.test.mjs scripts/friend-feeds.test.mjs",
     "writer": "node scripts/publisher/server.mjs --open",
     "dev": "astro dev --host 127.0.0.1",
     "start": "npm run dev",
@@ -22,7 +22,8 @@
     "astro": "^5.16.0",
     "dompurify": "3.4.17",
     "katex": "0.19.1",
-    "marked": "18.1.1"
+    "marked": "18.1.1",
+    "rss-parser": "3.13.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",

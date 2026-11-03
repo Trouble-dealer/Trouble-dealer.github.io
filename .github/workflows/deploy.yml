@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 */2 * * *'
 
 permissions:
   contents: read
@@ -34,6 +36,19 @@ jobs:
         run: node scripts/prepare-deploy.mjs
       - name: Install locked dependencies
         run: npm ci
+      - name: Restore last successful friend feeds
+        uses: actions/cache/restore@v4
+        with:
+          path: src/data/friend-feed.json
+          key: friend-feeds-${{ github.run_id }}
+          restore-keys: friend-feeds-
+      - name: Read friends RSS and Atom feeds
+        run: node scripts/sync-friend-feeds.mjs
+      - name: Cache feed snapshot for temporary outages
+        uses: actions/cache/save@v4
+        with:
+          path: src/data/friend-feed.json
+          key: friend-feeds-${{ github.run_id }}
       - name: Verify search and database permissions
         run: npm test
       - name: Check and build

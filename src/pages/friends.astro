@@ -2,12 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { siteConfig } from '../../site.config.mjs';
+import { url } from '../lib/blog';
 const groups = [
   { title: '同路人的博客', subtitle: '在自己的角落，记录各自的宇宙。', items: siteConfig.friends.filter(friend => friend.kind === 'friend') },
   { title: '灵感与开源', subtitle: '为这个小站带来帮助的工具与设计参考。', items: siteConfig.friends.filter(friend => friend.kind !== 'friend') },
 ];
 ---
 <BaseLayout title="友链与灵感">
+  <a class="button secondary" style="display:inline-flex;margin-bottom:16px" href={url('neighbors/')}>友邻动态 · 看看朋友的新文章 ↗</a>
   <header class="page-intro card"><p class="eyebrow">THE INTERNET IS A GARDEN</p><h1>友链与灵感</h1><p>去朋友的文字里坐坐，也向帮助这个小站诞生的开源项目致谢。</p></header>
   {groups.filter(group => group.items.length).map(group => <section class="friends-section" aria-label={group.title}>
     <div class="friends-section-heading"><h2>{group.title}</h2><p>{group.subtitle}</p></div>

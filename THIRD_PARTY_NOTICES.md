@@ -9,4 +9,6 @@
 - 留言与评论使用 [Marked](https://github.com/markedjs/marked)（MIT）解析 Markdown，使用 [DOMPurify](https://github.com/cure53/DOMPurify)（Apache-2.0 或 MPL-2.0 双许可证）进行 HTML 安全过滤；本地测试使用 jsdom 和 PGlite。完整许可证保留在对应 npm 包内。
 - 留言、评论和预览中的 LaTeX 公式由 [KaTeX](https://katex.org/)（MIT）在浏览器本地渲染，字体随站点构建发布。小猫和文章风景为本站原生 SVG/CSS 绘制。
 
+友邻动态通过 rss-parser（MIT）读取友链公开的 RSS/Atom，仅显示标题、短摘要和原文链接，文章版权归原作者。首页互动画像由博主提供，动作和台词逻辑在浏览器本地运行。
+
 本站正文使用系统字体，公式使用随站点发布的 KaTeX 字体；默认文章风景由本站 SVG/CSS 绘制。未从参考站搬运图片、音乐、个人资料或阅读统计。
