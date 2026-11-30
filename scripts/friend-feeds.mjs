@@ -2,10 +2,11 @@ import Parser from 'rss-parser';
 const parser=new Parser();
 const text=(v,n)=>String(v||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
 export function normalizeItems(items,friend){
-  const seen=new Set(),host=new URL(friend.url).hostname.toLowerCase().replace(/^www\./,'');
+  // A friend can move their feed to a new domain before moving their homepage.
+  const seen=new Set(),hosts=new Set([friend.url,friend.rss].filter(Boolean).map(value=>new URL(value).hostname.toLowerCase().replace(/^www\./,'')));
   return items.flatMap(item=>{
     if(typeof item.link!=='string'||!item.link.trim())return [];
-    let link;try{link=new URL(item.link,friend.url);if(link.protocol!=='https:'||link.hostname.toLowerCase().replace(/^www\./,'')!==host)return [];}catch{return [];}
+    let link;try{link=new URL(item.link,friend.rss||friend.url);if(link.protocol!=='https:'||link.username||link.password||!hosts.has(link.hostname.toLowerCase().replace(/^www\./,'')))return [];}catch{return [];}
     link.hash='';const title=text(item.title,200);if(!title||seen.has(link.href))return [];seen.add(link.href);
     const date=Date.parse(item.isoDate||item.pubDate||item.date||'');
     return [{title,link:link.href,date:Number.isFinite(date)?new Date(date).toISOString():null,summary:text(item.contentSnippet||item.summary||item.content||'',180)}];

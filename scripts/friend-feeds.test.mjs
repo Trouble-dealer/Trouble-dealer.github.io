@@ -11,6 +11,11 @@ test('文章去重、限制数量，并拒绝缺失链接、危险协议与外�
  const list=normalizeItems([{title:'bad'},{title:'bad',link:'javascript:alert(1)'},{title:'offsite',link:'https://other.test/'},...Array.from({length:15},(_,i)=>({title:'Title '+i,link:'/p/'+i,content:'x'.repeat(400)})),{title:'duplicate',link:'/p/0#hash'}],friend);
  assert.equal(list.length,12);assert.equal(list[0].summary.length,180);assert.equal(new Set(list.map(x=>x.link)).size,12);
 });
+test('迁移后的订阅源可链接到原站或订阅源站，拒绝其他域名和嵌入凭据',()=>{
+ const moved={...friend,rss:'https://new-friend.test/rss.xml'};
+ const items=normalizeItems([{title:'Relative',link:'/new'},{title:'Original',link:'https://friend.test/old'},{title:'Unrelated',link:'https://unrelated.test/post'},{title:'Credentials',link:'https://user:pass@new-friend.test/post'}],moved);
+ assert.deepEqual(items.map(item=>item.link),['https://new-friend.test/new','https://friend.test/old']);
+});
 test('源失败保留之前文章和真实成功时间，成功的空订阅源清空旧文章',async()=>{
  const previous={sources:[{...friend,lastSuccess:'2026-11-01T00:00:00Z',items:[{title:'Old',link:'https://friend.test/p',date:null,summary:'saved'}]}]};
  const stale=await collectFeeds([friend],previous,async()=>new Response('',{status:503}),'2026-11-03T00:00:00Z');

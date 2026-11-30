@@ -1,24 +1,66 @@
 {
   "version": 1,
-  "checkedAt": "2026-11-03T14:15:56.775Z",
+  "checkedAt": "2026-11-30T16:56:49.340Z",
   "sources": [
     {
       "name": "Cyril Fan",
       "url": "https://cyril-fan.top/",
       "rss": "https://cyril-fan.top/rss.xml",
-      "checkedAt": "2026-11-03T14:15:56.775Z",
+      "checkedAt": "2026-11-30T16:56:49.340Z",
       "status": "ok",
-      "lastSuccess": "2026-11-03T14:15:56.775Z",
+      "lastSuccess": "2026-11-30T16:56:49.340Z",
       "items": []
     },
     {
       "name": "VYS3N",
       "url": "https://VYS3N.github.io/",
       "rss": "https://VYS3N.github.io/rss.xml",
-      "checkedAt": "2026-11-03T14:15:56.775Z",
+      "checkedAt": "2026-11-30T16:56:49.340Z",
       "status": "ok",
-      "lastSuccess": "2026-11-03T14:15:56.775Z",
+      "lastSuccess": "2026-11-30T16:56:49.340Z",
       "items": [
+        {
+          "title": "秋光已逝",
+          "link": "https://vys3n.github.io/blog/poem-2/",
+          "date": "2026-11-22T10:12:00.000Z",
+          "summary": ""
+        },
+        {
+          "title": "江安西",
+          "link": "https://vys3n.github.io/blog/poem-1/",
+          "date": "2026-11-18T13:24:00.000Z",
+          "summary": ""
+        },
+        {
+          "title": "望江不见江",
+          "link": "https://vys3n.github.io/blog/scu-1/",
+          "date": "2026-11-15T04:54:00.000Z",
+          "summary": ""
+        },
+        {
+          "title": "铁轨和梅花",
+          "link": "https://vys3n.github.io/blog/poem-0/",
+          "date": "2026-11-11T11:15:00.000Z",
+          "summary": ""
+        },
+        {
+          "title": "安望西",
+          "link": "https://vys3n.github.io/blog/scu-0/",
+          "date": "2026-11-08T03:23:00.000Z",
+          "summary": ""
+        },
+        {
+          "title": "明月光",
+          "link": "https://vys3n.github.io/blog/sketch-9/",
+          "date": "2026-11-06T17:05:00.000Z",
+          "summary": ""
+        },
+        {
+          "title": "神说",
+          "link": "https://vys3n.github.io/blog/ez1/",
+          "date": "2026-11-03T05:11:00.000Z",
+          "summary": ""
+        },
         {
           "title": "旧时花",
           "link": "https://vys3n.github.io/blog/sketch-8/",
@@ -48,46 +90,52 @@
           "link": "https://vys3n.github.io/blog/sketch-5/",
           "date": "2026-10-26T05:42:00.000Z",
           "summary": ""
-        },
-        {
-          "title": "龙风筝",
-          "link": "https://vys3n.github.io/blog/sketch-4/",
-          "date": "2026-10-24T06:45:00.000Z",
-          "summary": ""
-        },
-        {
-          "title": "墨西哥",
-          "link": "https://vys3n.github.io/blog/sketch-3/",
-          "date": "2026-09-21T14:00:00.000Z",
-          "summary": ""
-        },
-        {
-          "title": "黄叶飘零",
-          "link": "https://vys3n.github.io/blog/sketch-2/",
-          "date": "2026-09-02T10:44:00.000Z",
-          "summary": ""
-        },
-        {
-          "title": "享福",
-          "link": "https://vys3n.github.io/blog/sketch-1/",
-          "date": "2026-04-23T09:42:00.000Z",
-          "summary": ""
         }
       ]
     },
     {
       "name": "Roy Zhao",
       "url": "https://royzhao.cn/",
-      "rss": "https://royzhao.cn/rss.xml",
-      "checkedAt": "2026-11-03T14:15:56.775Z",
+      "rss": "https://royzrh.github.io/rss.xml",
+      "checkedAt": "2026-11-30T16:56:49.340Z",
       "status": "ok",
-      "lastSuccess": "2026-11-03T14:15:56.775Z",
+      "lastSuccess": "2026-11-30T16:56:49.340Z",
       "items": [
         {
-          "title": "光学神经网络：基本原理、技术架构与应用进展（Test）",
-          "link": "https://royzhao.cn/blog/optical-neural-networks-review",
-          "date": "2026-10-30T00:00:00.000Z",
-          "summary": "简单梳理光学神经网络的基本原理、技术架构、发展历程、训练方法、应用与系统挑战。"
+          "title": "Dream’s notebook",
+          "link": "https://royzhao.cn/blog/post-2026-11-21-15-05-45",
+          "date": "2026-11-29T03:41:00.000Z",
+          "summary": "我昨晚梦到…"
+        },
+        {
+          "title": "20岁西藏之旅",
+          "link": "https://royzhao.cn/blog/travel-xizang",
+          "date": "2026-11-18T18:27:00.000Z",
+          "summary": "2026.07.27 - 08.09"
+        },
+        {
+          "title": "甘南",
+          "link": "https://royzhao.cn/blog/travel-gannan",
+          "date": "2026-11-17T14:54:10.000Z",
+          "summary": "2022.08.03 - 08.07"
+        },
+        {
+          "title": "甘孜州",
+          "link": "https://royzhao.cn/blog/travel-garze",
+          "date": "2026-11-17T14:54:10.000Z",
+          "summary": "2025.08.02 - 08.10"
+        },
+        {
+          "title": "兰卡威",
+          "link": "https://royzhao.cn/blog/travel-lankawi",
+          "date": "2026-11-17T14:54:10.000Z",
+          "summary": "2018.06.24 - 06.29"
+        },
+        {
+          "title": "北疆",
+          "link": "https://royzhao.cn/blog/travel-xinjiang",
+          "date": "2026-11-17T14:54:10.000Z",
+          "summary": "2026.01.30 - 02.05"
         },
         {
           "title": "1550nm波长下D²NN的结构设计探究",
@@ -98,7 +146,7 @@
         {
           "title": "秋天",
           "link": "https://royzhao.cn/blog/autumn",
-          "date": "2025-10-31T00:00:00.000Z",
+          "date": "2026-10-22T00:00:00.000Z",
           "summary": "autumn"
         }
       ]

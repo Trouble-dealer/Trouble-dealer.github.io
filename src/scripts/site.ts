@@ -1,13 +1,14 @@
-type Preferences = { theme: 'light' | 'dark' | 'system'; accent: 'sage' | 'blue' | 'rose' | 'violet'; skin: 'silver' | 'mono' | 'garden' | 'ultramarine' | 'lime' | 'pink'; font: number; fireworks: boolean; motion: boolean };
-const defaults: Preferences = { theme: 'system', accent: 'blue', skin: 'silver', font: 17, fireworks: true, motion: true };
+type Preferences = { theme: 'light' | 'dark' | 'system'; accent: 'sage' | 'blue' | 'rose' | 'violet'; skin: 'silver' | 'mono' | 'garden' | 'ultramarine' | 'lime' | 'pink' | 'glass'; font: number; fireworks: boolean; motion: boolean; glassTransparency: boolean };
+const defaults: Preferences = { theme: 'system', accent: 'blue', skin: 'silver', font: 17, fireworks: true, motion: true, glassTransparency: true };
 let prefs: Preferences = { ...defaults };
 try {
   const saved = JSON.parse(localStorage.getItem('qiguang-prefs') || '{}');
   if (['light', 'dark', 'system'].includes(saved.theme)) prefs.theme = saved.theme;
   if (['sage', 'blue', 'rose', 'violet'].includes(saved.accent)) prefs.accent = saved.accent;
-  if (['silver', 'mono', 'garden', 'ultramarine', 'lime', 'pink'].includes(saved.skin)) prefs.skin = saved.skin;
+  if (['silver', 'mono', 'garden', 'ultramarine', 'lime', 'pink', 'glass'].includes(saved.skin)) prefs.skin = saved.skin;
   if (typeof saved.fireworks === 'boolean') prefs.fireworks = saved.fireworks;
   if (typeof saved.motion === 'boolean') prefs.motion = saved.motion;
+  if (typeof saved.glassTransparency === 'boolean') prefs.glassTransparency = saved.glassTransparency;
   if (Number.isFinite(saved.font) && saved.font >= 15 && saved.font <= 20) prefs.font = saved.font;
 } catch { /* Privacy mode: preferences still work in memory. */ }
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
@@ -19,6 +20,7 @@ function applyPreferences() {
   document.documentElement.dataset.skin = prefs.skin;
   document.documentElement.dataset.fireworks = String(prefs.fireworks);
   document.documentElement.dataset.motion = String(prefs.motion);
+  document.documentElement.dataset.glassTransparency = String(prefs.glassTransparency);
   document.documentElement.style.setProperty('--reading-size', `${prefs.font}px`);
   document.querySelectorAll<HTMLInputElement>('input[name="theme"]').forEach(el => el.checked = el.value === prefs.theme);
   document.querySelectorAll<HTMLInputElement>('input[name="accent"]').forEach(el => el.checked = el.value === prefs.accent);
@@ -27,7 +29,11 @@ function applyPreferences() {
   if (fireworkSwitch) fireworkSwitch.checked = prefs.fireworks;
   const motionSwitch = document.querySelector<HTMLInputElement>('#interface-motion');
   if (motionSwitch) motionSwitch.checked = prefs.motion;
-  const names = { silver: '银雾', mono: '黑白', garden: '原野', ultramarine: '群青 · 橘黄', lime: '青柠绿 · 炭灰黑', pink: '甜酷粉 · 黑炭石' };
+  const glassSwitch = document.querySelector<HTMLInputElement>('#glass-transparency');
+  if (glassSwitch) glassSwitch.checked = prefs.glassTransparency;
+  const glassControls = document.querySelector<HTMLElement>('#glass-controls');
+  if (glassControls) glassControls.hidden = prefs.skin !== 'glass';
+  const names = { silver: '银雾', mono: '黑白', garden: '原野', ultramarine: '群青 · 橘黄', lime: '青柠绿 · 炭灰黑', pink: '甜酷粉 · 黑炭石', glass: '浮光玻璃' };
   const fixedPair = ['ultramarine','lime','pink'].includes(prefs.skin);
   document.querySelectorAll<HTMLInputElement>('input[name="accent"]').forEach(el=>el.disabled=fixedPair);
   const accentHelp=document.querySelector('#accent-help');
@@ -38,7 +44,7 @@ function applyPreferences() {
   const output = document.querySelector('#font-output');
   if (output) output.textContent = `${prefs.font}px`;
   themeToggle?.setAttribute('aria-label', theme === 'dark' ? '切换为浅色' : '切换为深色');
-  const browserColors = { silver: ['#f2f3f5', '#11151d'], mono: ['#f0f0ee', '#121212'], garden: ['#f3f5f3', '#151b18'], ultramarine: ['#2e56a3','#101a2a'], lime: ['#222222','#161815'], pink: ['#1e1e22','#151419'] };
+  const browserColors = { silver: ['#f2f3f5', '#11151d'], mono: ['#f0f0ee', '#121212'], garden: ['#f3f5f3', '#151b18'], ultramarine: ['#2e56a3','#101a2a'], lime: ['#222222','#161815'], pink: ['#1e1e22','#151419'], glass: ['#e7eef5','#141e2d'] };
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', browserColors[prefs.skin][theme === 'dark' ? 1 : 0]);
 }
 function savePreferences() {
@@ -67,6 +73,7 @@ if (settings && settingsOpen) {
   settings.querySelectorAll<HTMLInputElement>('input[name="skin"]').forEach(el => el.addEventListener('change', () => { prefs.skin = el.value as Preferences['skin']; savePreferences(); }));
   settings.querySelector<HTMLInputElement>('#fireworks-enabled')?.addEventListener('change', event => { prefs.fireworks = (event.target as HTMLInputElement).checked; savePreferences(); });
   settings.querySelector<HTMLInputElement>('#interface-motion')?.addEventListener('change', event => { prefs.motion = (event.target as HTMLInputElement).checked; savePreferences(); });
+  settings.querySelector<HTMLInputElement>('#glass-transparency')?.addEventListener('change', event => { prefs.glassTransparency = (event.target as HTMLInputElement).checked; savePreferences(); });
   settings.querySelector<HTMLInputElement>('#reading-font')?.addEventListener('input', e => { prefs.font = Number((e.target as HTMLInputElement).value); savePreferences(); });
   settings.querySelector('#reset-settings')?.addEventListener('click', () => { prefs = { ...defaults }; savePreferences(); });
 }

@@ -1,0 +1,202 @@
+/* Optional material skin. Every surface rule is scoped so existing skins keep their geometry and colours. */
+.swatch-glass {
+  background: linear-gradient(135deg, #ffffffa6, #ffffff10),
+    radial-gradient(ellipse at 15% 90%, #9bcfc5, transparent 65%),
+    linear-gradient(125deg, #c6d5ed, #ede0e9 52%, #c8dfe9);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #5d75951c;
+}
+:root[data-skin=glass] {
+  --bg: #e7eef5;
+  --surface: #f5f8fc;
+  --surface-alt: #eaf0f7;
+  --text: #213348;
+  --muted: #405367;
+  --line: #b9cbdc;
+  --accent: #20547b;
+  --accent-soft: #dfedf8;
+  --hero-text: #243a53;
+  --hairline: #637d9b2b;
+  --metal-edge: #ffffffad;
+  --panel-highlight: #ffffffc7;
+  --glass-fill: #ffffff1f;
+  --glass-reading: #f5f8fcbf;
+  --glass-edge: #ffffffad;
+  --glass-shade: #3d577818;
+  --glass-shadow: 0 3px 9px #263c5a05, 0 14px 35px -18px #3c5d7d52;
+  --glass-sheen: linear-gradient(135deg, #ffffff4d, #ffffff0a 62%, #ffffff24);
+  --glass-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.87' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.035' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-skin=glass][data-theme=dark] {
+  --bg: #141e2d;
+  --surface: #1e2e42;
+  --surface-alt: #273b50;
+  --text: #eef5ff;
+  --muted: #bdcedf;
+  --line: #506981;
+  --accent: #b2d8ff;
+  --accent-soft: #2b4560;
+  --hero-text: #eef5ff;
+  --hairline: #c1d9ef30;
+  --metal-edge: #ffffff35;
+  --panel-highlight: #ffffff29;
+  --glass-fill: #0b1a2a52;
+  --glass-reading: #1b2b3ee6;
+  --glass-edge: #dcecff47;
+  --glass-shade: #030d2073;
+  --glass-shadow: 0 3px 9px #0000000f, 0 18px 36px -20px #00000094;
+  --glass-sheen: linear-gradient(135deg, #cde6ff12, #ffffff03 62%, #ffffff08);
+}
+:root[data-skin=glass][data-accent=sage] { --accent: #1f594a; --accent-soft: #dfede8; }
+:root[data-skin=glass][data-accent=rose] { --accent: #873753; --accent-soft: #f3e4ed; }
+:root[data-skin=glass][data-accent=violet] { --accent: #5c4096; --accent-soft: #eae5f5; }
+:root[data-skin=glass][data-theme=dark][data-accent=sage] { --accent: #a5dfcc; --accent-soft: #29473f; }
+:root[data-skin=glass][data-theme=dark][data-accent=rose] { --accent: #ffc1d7; --accent-soft: #533549; }
+:root[data-skin=glass][data-theme=dark][data-accent=violet] { --accent: #d9c8ff; --accent-soft: #413858; }
+
+/* The colour fields sit behind the panels; nothing moves while the reader scrolls. */
+:root[data-skin=glass] body {
+  background: radial-gradient(ellipse 72vw 620px at 8% 180px, #cad8ef 8%, transparent 75%),
+    radial-gradient(ellipse 65vw 650px at 95% 720px, #bedfd9 5%, transparent 80%),
+    radial-gradient(ellipse 80vw 800px at 10% 1550px, #ddcfe5 5%, transparent 80%),
+    radial-gradient(ellipse 70vw 900px at 100% 2450px, #cad7ee 5%, transparent 80%), var(--bg);
+}
+:root[data-skin=glass][data-theme=dark] body {
+  background: radial-gradient(ellipse 72vw 620px at 8% 180px, #2c4566 8%, transparent 75%),
+    radial-gradient(ellipse 65vw 650px at 95% 720px, #264b4e 5%, transparent 80%),
+    radial-gradient(ellipse 80vw 800px at 10% 1550px, #493957 5%, transparent 80%),
+    radial-gradient(ellipse 70vw 900px at 100% 2450px, #2c405a 5%, transparent 80%), var(--bg);
+}
+:root[data-skin=glass] :is(.card, .settings-dialog, .identity-core) {
+  background-color: var(--glass-fill);
+  background-image: var(--glass-noise), var(--glass-sheen);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--panel-highlight), inset 0 -1px 0 var(--glass-shade);
+}
+:root[data-skin=glass] .card:not(.toc-card) { position: relative; }
+:root[data-skin=glass] .card::before {
+  content: ""; position: absolute; inset: 0; z-index: 4; padding: 1px;
+  border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg, #ffffffbd, #ffffff00 38%, #ffffff00 70%, #ffffff47);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+/* Reserve actual blur for a few independent surfaces, never nested cards or a full feed grid. */
+:root[data-skin=glass] :is(.profile-card, .toc-card, .journey-clock, .identity-core) {
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
+}
+:root[data-skin=glass] .site-header {
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  border-bottom-color: var(--glass-edge);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  backdrop-filter: blur(12px) saturate(145%);
+  box-shadow: 0 6px 24px #122c4807, inset 0 -1px 0 var(--panel-highlight);
+}
+:root[data-skin=glass] .settings-dialog {
+  background-color: color-mix(in srgb, var(--surface) 90%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+}
+:root[data-skin=glass] .settings-dialog::backdrop {
+  background: #12203666;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root[data-skin=glass] :is(.article-card, .content-card, .comments-card, .lounge-card, .account-panel) {
+  background-color: var(--glass-reading);
+}
+:root[data-skin=glass] .quiet-card { color: var(--text); }
+:root[data-skin=glass] .hero {
+  background: var(--glass-sheen) !important;
+  border-bottom-color: var(--glass-edge);
+  color: var(--hero-text);
+}
+:root[data-skin=glass] .hero::before {
+  content: ""; position: absolute; pointer-events: none;
+  width: 340px; height: 640px; right: 13%; top: -225px;
+  border: 1px solid var(--glass-edge); border-radius: 170px;
+  transform: rotate(37deg);
+  background: linear-gradient(90deg, #ffffff00, #ffffff1f 45%, #ffffff59 49%, #ffffff03 53%);
+  box-shadow: inset 0 0 28px #ffffff12, 30px 0 70px #6683a30a;
+}
+:root[data-skin=glass] .hero-description { color: var(--muted); opacity: 1; }
+:root[data-skin=glass] .profile-strip { background: var(--glass-sheen); }
+:root[data-skin=glass] .identity-core { overflow: hidden; }
+:root[data-skin=glass] .identity-core::after {
+  content: ""; position: absolute; inset: -30% -70%; pointer-events: none;
+  background: linear-gradient(115deg, transparent 39%, #ffffff47 49%, transparent 59%);
+  transform: translateX(-60%); opacity: .5;
+}
+:root[data-skin=glass] .orbit-label {
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  border-color: var(--glass-edge); color: var(--muted);
+}
+:root[data-skin=glass] .avatar { border-color: var(--surface); }
+:root[data-skin=glass] .journey-clock { color: var(--text); }
+:root[data-skin=glass] .clock-footer a { color: var(--accent); }
+:root[data-skin=glass] .feed-filters a:not(.active) { background: var(--glass-reading); }
+:root[data-skin=glass] :is(.post-cover, .article-cover) { border-color: var(--hairline); }
+:root[data-skin=glass] :is(.profile-bio, .post-description, .post-meta, .hero-signature) { color: var(--muted); }
+
+/* One small sheen, only while the hero is visible and existing motion preferences permit it. */
+:root[data-skin=glass][data-motion-active=true] .hero[data-ambient-visible] .identity-core::after {
+  animation: glass-sheen-pass 16s cubic-bezier(.4,0,.3,1) infinite;
+}
+@keyframes glass-sheen-pass {
+  0%, 25% { transform: translateX(-60%); }
+  65%, 100% { transform: translateX(60%); }
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-skin=glass][data-motion-active=true] :is(.post-card, .friend-card, .lounge-invitation):hover,
+  :root[data-skin=glass][data-state=hover] .post-card {
+    background-color: color-mix(in srgb, var(--glass-fill), var(--surface) 12%);
+    border-color: var(--panel-highlight);
+    box-shadow: 0 20px 40px -22px #294e7c66, inset 0 1px 0 var(--panel-highlight), inset 0 -1px 0 var(--glass-shade);
+  }
+}
+
+@media (max-width: 600px) {
+  :root[data-skin=glass] :is(.profile-card, .toc-card, .journey-clock, .identity-core) {
+    -webkit-backdrop-filter: blur(10px) saturate(135%);
+    backdrop-filter: blur(10px) saturate(135%);
+  }
+  :root[data-skin=glass] .hero::before { right: -170px; opacity: .55; }
+}
+/* Reset the variables as well as blur: the same fallback serves the toggle and OS preference. */
+:root[data-skin=glass][data-glass-transparency=false] {
+  --glass-fill: var(--surface); --glass-reading: var(--surface);
+  --glass-sheen: none; --glass-noise: none; --glass-edge: var(--line);
+}
+:root[data-skin=glass][data-glass-transparency=false] :is(.card, .site-header, .settings-dialog, .identity-core) {
+  background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+:root[data-skin=glass][data-glass-transparency=false] .card::before,
+:root[data-skin=glass][data-glass-transparency=false] .hero::before,
+:root[data-skin=glass][data-glass-transparency=false] .identity-core::after { display: none; }
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  :root[data-skin=glass] {
+    --glass-fill: var(--surface); --glass-reading: var(--surface);
+    --glass-sheen: none; --glass-noise: none; --glass-edge: var(--line);
+  }
+  :root[data-skin=glass] :is(.card, .site-header, .settings-dialog, .identity-core) {
+    background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  :root[data-skin=glass] .card::before,
+  :root[data-skin=glass] .hero::before,
+  :root[data-skin=glass] .identity-core::after { display: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-skin=glass] :is(.card, .site-header, .settings-dialog, .identity-core) { background: var(--surface); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-skin=glass] :is(.card, .identity-core, .site-header) { transition: none; }
+  :root[data-skin=glass] .identity-core::after { animation: none !important; }
+  :root[data-skin=glass] :is(.post-card, .friend-card, .lounge-invitation):hover { transform: none; }
+}
+@media print {
+  :root[data-skin=glass] body { background: #fff; }
+  :root[data-skin=glass] .card { background: #fff; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :root[data-skin=glass] .card::before { display: none; }
+}
