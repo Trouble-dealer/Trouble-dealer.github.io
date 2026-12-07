@@ -22,7 +22,7 @@ export function normalizeContent(input,now=new Date()){
   if(input.kind==='note')return {kind:'note',body,date};
   const title=clean(input.title,120,'标题');
   const category=clean(input.category||'生活随笔',40,'分类');
-  const rawTags=Array.isArray(input.tags)?input.tags:String(input.tags||'记录').split(/[,，、\n]/);
+  const rawTags=Array.isArray(input.tags)?input.tags:String(input.tags??'记录').split(/[,，、\n]/);
   const tags=[...new Set(rawTags.map(tag=>clean(tag,30,'标签',false)).filter(Boolean))];
   if(tags.length>12)throw new Error('标签最多 12 个。');
   for(const item of [category,...tags])if(/[/\\?#\r\n]/u.test(item))throw new Error('分类与标签不能包含斜线、问号、井号或换行。');

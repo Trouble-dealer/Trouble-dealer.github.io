@@ -69,4 +69,5 @@ if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 // 内容上线后，在 Supabase 执行此幂等脚本，即可开放新增文章的评论。
 const postIds = index.map(entry => decodeURIComponent(entry.url).split('/posts/')[1].replace(/\/$/, ''));
 if (postIds.length) await writeFile('supabase/seed-posts.sql', `-- 由构建根据公开文章生成；在 Supabase SQL Editor 运行，不会重开手动关闭的评论。\ninsert into public.blog_posts (id) values\n${postIds.map(id => `  ('${id.replaceAll("'", "''")}')`).join(',\n')}\non conflict (id) do nothing;\n`);
+else await writeFile('supabase/seed-posts.sql', '-- 当前没有公开文章；不新增评论允许项，原有评论保留以便恢复文章。\n');
 console.log(`构建验证通过：${htmlFiles.length} 个 HTML 页面，${checked} 条站内链接/资源，${index.length} 篇公开文章；搜索、RSS、站点地图与草稿过滤一致。`);

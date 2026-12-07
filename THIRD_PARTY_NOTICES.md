@@ -12,3 +12,5 @@
 友邻动态通过 rss-parser（MIT）读取友链公开的 RSS/Atom，仅显示标题、短摘要和原文链接，文章版权归原作者。首页互动画像由博主提供，动作和台词逻辑在浏览器本地运行。
 
 本站正文使用系统字体，公式使用随站点发布的 KaTeX 字体；默认文章风景由本站 SVG/CSS 绘制。未从参考站搬运图片、音乐、个人资料或阅读统计。
+
+本机发布工具使用 [yaml](https://eemeli.org/yaml/)（ISC）保留并编辑文章头部信息，使用 [github-slugger](https://github.com/Flet/github-slugger)（MIT）与 Astro 保持文章网址一致。

@@ -9,7 +9,11 @@ where npm.cmd >nul 2>nul
 if errorlevel 1 goto missing
 where git.exe >nul 2>nul
 if errorlevel 1 goto missing_git
-if exist "node_modules\astro\astro.js" goto launch
+if not exist "node_modules\astro\astro.js" goto install
+node.exe --input-type=module -e "await import('yaml'); await import('github-slugger')" >nul 2>nul
+if errorlevel 1 goto install
+goto launch
+:install
 call npm.cmd ci
 if errorlevel 1 goto failed
 :launch
